@@ -9,7 +9,7 @@
 - **프로젝트명**: 업무 말투 변환기 (`biztalk_antigravity`)
 - **프로젝트 성격**: 바이브 코딩(Vibe Coding) 기반 One Day 웹 서비스 프로젝트
 - **핵심 목적**: 사용자가 일상적인 말투로 입력한 텍스트를 수신 대상(상사/임원, 타팀 동료, 고객/외부, 팀 내 동료)에 맞는 적절한 비즈니스 말투로 자동 변환
-- **현재 상태**: 기획 문서(`개요서_업무말투변환기.md`, `PRD_업무말투변환기.md`) 및 에이전트 설정(`.agents/`)이 구성된 **구현 시작 전 초기 단계** (`backend/`, `frontend/`, `.venv/` 미생성)
+- **현재 상태**: 기획 문서(`개요서_업무말투변환기.md`, `PRD_업무말투변환기.md`), 에이전트 설정(`.agents/`) 및 **STEP 1(환경 준비) 완료**, **STEP 2(백엔드 구현 및 Upstage `solar-pro4` API 실시간 호출 검증) 완료**, **STEP 3(프론트엔드 구현 및 Playwright 브라우저 E2E 검증) 완료** (STEP 4 배포 대기)
 
 ### 핵심 아키텍처 및 기술 스택
 
@@ -42,8 +42,33 @@ biztalk_antigravity/
 │   └── skills/
 │       ├── frontend-design/SKILL.md    # UI 디자인 가이드 스킬
 │       └── karpathy-guidelines/SKILL.md# LLM 코딩 실수 방지 스킬
+├── .venv/                              # Python 3.12.10 가상환경 및 패키지 설치 완료
+├── backend/
+│   ├── main.py                         # FastAPI 앱, CORS, 정적 파일/라우터 연결 완료
+│   ├── models/
+│   │   ├── __init__.py
+│   │   └── schemas.py                  # Pydantic 요청/응답 스키마 구현 완료
+│   ├── prompts/
+│   │   ├── __init__.py
+│   │   └── templates.py                # 수신 대상 4종 시스템 프롬프트 구현 완료
+│   ├── routers/
+│   │   ├── __init__.py
+│   │   └── convert.py                  # /api/convert 라우터 구현 완료
+│   ├── services/
+│   │   ├── __init__.py
+│   │   └── tone_converter.py           # LangChain + ChatUpstage(solar-pro4) 연동 구현 완료
+│   └── requirements.txt                # 의존성 최신 버전 명시 완료
+├── docs/
+│   └── plans/plan.md                   # STEP 1~2 구현 계획
+├── frontend/
+│   ├── index.html                      # 업무 말투 변환기 UI 마크업 구현 완료
+│   ├── css/
+│   │   └── style.css                   # 반응형·토큰 기반 스타일 구현 완료
+│   └── js/
+│       └── app.js                      # 대상 선택·API 호출·로딩·복사 로직 구현 완료
 ├── .env                                # 환경 변수 (절대 조회/출력/커밋 금지)
-├── .gitignore                          # 현재 .env만 등록됨 (추후 보완 필요)
+├── .gitignore                          # .env, .venv/, __pycache__/, *.pyc, .DS_Store, node_modules/
+├── AGENTS.md
 ├── PRD_업무말투변환기.md                 # 상세 요구사항 및 구현 명세
 └── 개요서_업무말투변환기.md              # 서비스 개요 및 실습 흐름
 ```
@@ -101,7 +126,7 @@ biztalk_antigravity/
 ### 3-3. 보안 및 환경 관리 규칙
 
 - **`.env` 절대 보호**: `.env` 및 `.env.*` 파일의 내용을 읽거나, 터미널/응답에 출력하거나, Git에 커밋하지 않는다.
-- **`.gitignore` 보완**: 현재 `.gitignore`에는 `.env`만 포함되어 있으므로, Python/Node/OS 산출물(`__pycache__/`, `*.pyc`, `.venv/`, `.DS_Store`, `node_modules/`)이 커밋되지 않도록 구현 시 보완을 제안/반영한다.
+- **`.gitignore` 보완**: `.env`, `.venv/`, `__pycache__/`, `*.pyc`, `.DS_Store`, `node_modules/`가 `.gitignore`에 반영되어 있으며, 이후 추가 산출물 발생 시 누락 여부를 확인한다.
 - **민감 정보 분리**: API 키(`UPSTAGE_API_KEY`)는 반드시 환경 변수(`python-dotenv`)로만 로드하며 소스 코드에 하드코딩하지 않는다.
 
 ### 3-4. 스킬, MCP 및 검증 규칙

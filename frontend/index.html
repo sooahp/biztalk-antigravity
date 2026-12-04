@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>업무 말투 변환기</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="page-header">
+        <h1>업무 말투 변환기</h1>
+        <p class="page-subtitle">
+          편한 말투를 수신 대상에 맞는 비즈니스 메시지로 다듬습니다.
+        </p>
+      </header>
+
+      <main class="workspace">
+        <section class="audience-section" aria-label="수신 대상 선택">
+          <span class="section-label" id="audienceLabel">수신 대상</span>
+          <div class="audience-group" role="group" aria-labelledby="audienceLabel">
+            <button
+              type="button"
+              class="target-btn active"
+              data-target="boss"
+              aria-pressed="true"
+            >
+              상사 / 임원
+            </button>
+            <button
+              type="button"
+              class="target-btn"
+              data-target="colleague"
+              aria-pressed="false"
+            >
+              타팀 동료
+            </button>
+            <button
+              type="button"
+              class="target-btn"
+              data-target="client"
+              aria-pressed="false"
+            >
+              고객 / 외부
+            </button>
+            <button
+              type="button"
+              class="target-btn"
+              data-target="team"
+              aria-pressed="false"
+            >
+              팀 내 동료
+            </button>
+          </div>
+        </section>
+
+        <section class="editor-grid" aria-label="말투 변환 작업 영역">
+          <div class="pane">
+            <div class="pane-header">
+              <label for="inputText" class="pane-title">원문 입력</label>
+            </div>
+            <textarea
+              id="inputText"
+              class="text-area"
+              rows="10"
+              placeholder="예: 내일까지 보고서 제출 어려울 것 같음"
+            ></textarea>
+            <div class="pane-footer">
+              <p id="errorMessage" class="status-message error" role="alert" hidden></p>
+              <button type="button" id="convertBtn" class="primary-btn">
+                변환하기
+              </button>
+            </div>
+          </div>
+
+          <div class="pane">
+            <div class="pane-header">
+              <label for="outputText" class="pane-title">변환 결과</label>
+              <button
+                type="button"
+                id="copyBtn"
+                class="secondary-btn"
+                disabled
+              >
+                복사하기
+              </button>
+            </div>
+            <div class="output-wrap">
+              <textarea
+                id="outputText"
+                class="text-area output-area"
+                rows="10"
+                readonly
+                placeholder="수신 대상을 고르고 변환하기를 누르면 다듬어진 문장이 여기에 표시됩니다."
+              ></textarea>
+              <div
+                id="loadingIndicator"
+                class="loading-overlay"
+                role="status"
+                aria-live="polite"
+                hidden
+              >
+                <span class="spinner" aria-hidden="true"></span>
+                <span>말투를 다듬고 있습니다...</span>
+              </div>
+            </div>
+            <div class="pane-footer pane-footer-end">
+              <p
+                id="resultStatus"
+                class="status-message"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./js/app.js"></script>
+  </body>
+</html>
