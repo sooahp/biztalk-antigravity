@@ -1,0 +1,12 @@
+{
+  "test_id": "test4",
+  "target_audience": "team",
+  "target_label": "팀 내 동료",
+  "original_text": "내일까지 보고서 제출 어려울 것 같음",
+  "converted_text": "내일까지 보고서 제출이 어려울 것 같습니다. 일정 조정이 필요하면 말씀해 주세요.",
+  "status_message": "팀 내 동료 기준으로 변환되었습니다.",
+  "http_status": 200,
+  "passed": true,
+  "screenshot": "test4_team-2026-12-07T08-28-36-958Z.png",
+  "tested_at": "2026-12-07T17:28:36+09:00"
+}
