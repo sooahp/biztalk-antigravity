@@ -43,6 +43,8 @@ biztalk_antigravity/
 │       ├── frontend-design/SKILL.md    # UI 디자인 가이드 스킬
 │       └── karpathy-guidelines/SKILL.md# LLM 코딩 실수 방지 스킬
 ├── .venv/                              # Python 3.12.10 가상환경 및 패키지 설치 완료
+├── api/
+│   └── index.py                        # Vercel 서버리스 함수 진입점 (backend/main.py 연결)
 ├── backend/
 │   ├── main.py                         # FastAPI 앱, CORS, 정적 파일/라우터 연결 완료
 │   ├── models/
@@ -66,10 +68,13 @@ biztalk_antigravity/
 │   │   └── style.css                   # 반응형·토큰 기반 스타일 구현 완료
 │   └── js/
 │       └── app.js                      # 대상 선택·API 호출·로딩·복사 로직 구현 완료
+├── test_result/                        # Swagger 및 Playwright E2E 테스트 결과/보고서
 ├── .env                                # 환경 변수 (절대 조회/출력/커밋 금지)
 ├── .gitignore                          # .env, .venv/, __pycache__/, *.pyc, .DS_Store, node_modules/
 ├── AGENTS.md
 ├── PRD_업무말투변환기.md                 # 상세 요구사항 및 구현 명세
+├── requirements.txt                    # Vercel 배포용 루트 Python 의존성 파일
+├── vercel.json                         # Vercel 정적 출력(frontend) 및 FastAPI 라우팅 설정
 └── 개요서_업무말투변환기.md              # 서비스 개요 및 실습 흐름
 ```
 
