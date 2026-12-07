@@ -74,7 +74,7 @@ biztalk_antigravity/
 ├── AGENTS.md
 ├── PRD_업무말투변환기.md                 # 상세 요구사항 및 구현 명세
 ├── requirements.txt                    # Vercel 배포용 루트 Python 의존성 파일
-├── vercel.json                         # Vercel 정적 출력(frontend) 및 FastAPI 라우팅 설정
+├── vercel.json                         # Vercel 서버리스 함수(api/index.py)에 backend·frontend 포함 설정
 └── 개요서_업무말투변환기.md              # 서비스 개요 및 실습 흐름
 ```
 

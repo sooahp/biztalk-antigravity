@@ -403,7 +403,7 @@ async function convertTone() {
 > 배포 전 셀프 체크: 프론트엔드 → 백엔드 → LLM의 흐름을 말로 설명할 수 있는가?
 
 1. GitHub에 전체 코드 푸시
-2. Vercel에서 프로젝트 루트(`.`) 연결 (Root Directory 비움, `vercel.json`으로 `frontend/` 정적 서빙 및 `api/index.py` 연결)
+2. Vercel에서 프로젝트 루트(`.`) 연결 (Root Directory 비움, FastAPI Zero-Config + `vercel.json`의 `includeFiles`로 `backend/`·`frontend/` 함께 번들링)
 3. Vercel Environment Variables에 `UPSTAGE_API_KEY` 등록 (`app.js`는 배포 도메인에서 동일 출처 `/api/convert` 자동 사용)
 4. 배포 후 실제 URL에서 동작 확인
 
@@ -501,31 +501,14 @@ uvicorn main:app --reload --port 8000
 ```json
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": null,
-  "outputDirectory": "frontend",
   "functions": {
     "api/index.py": {
-      "includeFiles": "backend/**"
+      "includeFiles": [
+        "backend/**",
+        "frontend/**"
+      ]
     }
-  },
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index.py"
-    },
-    {
-      "source": "/health",
-      "destination": "/api/index.py"
-    },
-    {
-      "source": "/docs",
-      "destination": "/api/index.py"
-    },
-    {
-      "source": "/openapi.json",
-      "destination": "/api/index.py"
-    }
-  ]
+  }
 }
 ```
 
